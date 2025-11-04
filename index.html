@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oyabun’s Collection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        scroll-behavior: smooth;
+        background-color: #9c9595; /* smooth transition bg */
+      }
+
+      section {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+        will-change: opacity, transform;
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Fade gradient to smooth transition between sections */
+      section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 150px;
+        background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
+        pointer-events: none;
+      }
+
+      .title, .subtitle {
+        color: white;
+      }
+
+      /* Projects section shorter for content layout */
+      #projects {
+  min-height: 100vh;
+  background: #111;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  margin-top: -60px; /* pulls it up slightly to overlap hero */
+  position: relative;
+  z-index: 2;
+}
+
+
+      .card {
+        background-color: #222;
+        color: white;
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.03);
+      }
+
+      footer {
+        background: #000;
+        color: #bbb;
+        padding: 2rem 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HERO SECTION -->
+    <section class="hero is-primary is-fullheight">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <h1 class="title">Oyabun's Collection</h1>
+          <p class="subtitle">My first website with <strong>Bulma</strong>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section" data-aos="fade-up">
+      <div class="container">
+        <h1 class="title has-text-centered" data-aos="fade-down">Projects</h1>
+
+        <div class="columns is-multiline">
+          <div class="column is-one-third-desktop is-half-tablet is-full-mobile" data-aos="zoom-in">
+            <div class="card">
+              <div class="card-image">
+                <figure class="image is-4by3">
+                  <img src="images/93q6ql.png" alt="Project 1">
+                </figure>
+              </div>
+              <div class="card-content has-text-centered">
+                <p>Photo by Oyabun</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="column is-one-third-desktop is-half-tablet is-full-mobile" data-aos="zoom-in" data-aos-delay="100">
+            <div class="card">
+              <div class="card-image">
+                <figure class="image is-4by3">
+                  <img src="images/93q6ql.png" alt="Project 2">
+                </figure>
+              </div>
+              <div class="card-content has-text-centered">
+                <p>Photo by Oyabun</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="column is-one-third-desktop is-half-tablet is-full-mobile" data-aos="zoom-in" data-aos-delay="200">
+            <div class="card">
+              <div class="card-image">
+                <figure class="image is-4by3">
+                  <img src="images/93q6ql.png" alt="Project 3">
+                </figure>
+              </div>
+              <div class="card-content has-text-centered">
+                <p>Photo by Oyabun</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="content has-text-centered">
+        <p>
+          <strong>Bulma</strong> by <a href="https://jgthms.com">Jeremy Thomas</a>.  
+          Licensed under <a href="https://opensource.org/license/mit">MIT</a>.  
+          Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY NC SA 4.0</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- JS: AOS + FADE TRANSITION -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+
+      // Smooth fade transition logic
+      const sections = document.querySelectorAll("section");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle("visible", entry.isIntersecting);
+        });
+      }, { threshold: 0.6 });
+
+      sections.forEach(section => observer.observe(section));
+    </script>
+  </body>
+</html>
